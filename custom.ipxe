@@ -1,0 +1,16 @@
+#!ipxe
+###
+### netboot.xyz custom menu for github.com/yurifrl/nixos
+###
+### Boots the newest ThinkPad T480 NixOS installer. The kernel, initrd and
+### this chained script are published by that repo's CI to a fixed release
+### tag, so this file never needs to change.
+
+:start
+echo Downloading the t480 NixOS installer (about 1.5 GB, into RAM)...
+chain --autofree https://github.com/yurifrl/nixos/releases/download/t480-netboot/netboot.ipxe || goto failed
+
+:failed
+echo Could not load the t480 installer. Check the network cable and try again.
+sleep 10
+exit 0
